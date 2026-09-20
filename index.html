@@ -142,6 +142,12 @@
   }
 
   .kotz { margin-top: 8px; font-size: 11px; color: var(--light); line-height: 1.7; }
+  .kotz-warn { background: #F5EDEC; color: #8F574F; border-radius: 9px; padding: 10px 12px; font-size: 11.5px; }
+  .btn-loop { width: 100%; background: #3C3430; color: #fff; border: none; border-radius: 12px;
+    font-family: inherit; font-size: 15px; font-weight: 700; padding: 15px; cursor: pointer; }
+  .loop-badge { font-size: 11px; color: #C4827A; font-weight: 700; }
+  .loop-banner { background: #F5EDEC; border: 1px solid #EBDAD7; border-radius: 12px;
+    padding: 13px 15px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.7; color: #7C7470; }
 
   /* フォームカード */
   .field-card {
@@ -537,35 +543,33 @@
   </div>
   <input type="hidden" id="entry-date">
 
+  <div class="loop-banner" id="loop-banner" style="display:none"></div>
+
   <!-- 事実と解釈フォーム -->
   <div id="form-jiji">
 
-    <!-- 1. 出来事 -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">1</div>
         <div>
           <div class="field-label">出来事</div>
-          <div class="field-hint">何があった？何にモヤモヤした？</div>
+          <div class="field-hint">何があった？　何にモヤモヤする？</div>
         </div>
       </div>
-      <textarea id="dekigoto" rows="4" placeholder="例：夫が話を聞いてくれなかった"></textarea>
-      <div class="kotz">💡 ポイント：まずは何も考えずあったことをここに書こう</div>
+      <textarea id="dekigoto" rows="4" placeholder="子どもが宿題やってなくて、&#10;旦那に「ちゃんと見てないの？」って言われた"></textarea>
+      <div class="kotz">💭 事実も気持ちも混ざっていていい。思い出したまま書いて</div>
     </div>
 
-    <!-- 2. 感情 -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">2</div>
         <div>
-          <div class="field-label">感情</div>
-          <div class="field-hint">何が嫌だった？どんな気持ちだった？</div>
+          <div class="field-label">要因</div>
+          <div class="field-hint">何にイラモヤした？　何が嫌だった？</div>
         </div>
       </div>
-      <textarea id="emotion" rows="4" placeholder="例：私はいつも聞いてあげてるのに！
-無視されて悲しかった
-なんで私ばっかり…"></textarea>
-      <div class="kotz">💡 文句でも怒りでも、そのまま書いてOK。まず全部出そう</div>
+      <textarea id="emotion" rows="4" placeholder="言うだけで自分はやらないのに、なんで私だけ？&#10;私だって毎日いっぱいいっぱいなのに"></textarea>
+      <div class="kotz">💭 文句でも怒りでも、そのまま全部出してOK。<b>ここが最後だよ</b></div>
     </div>
 
     <!-- シャッターボタン -->
@@ -574,79 +578,120 @@
         <span class="shutter-icon">🔒</span>
         <span class="shutter-label">シャッターを下ろす</span>
         <span class="shutter-arrow">▼</span>
+        <span class="shutter-sub">相手への文句はここまでに出し切ろう</span>
       </button>
       <div class="shutter-msg" id="shutter-msg">
         <div class="shutter-msg-inner">
-          <div class="shutter-msg-title">ここから先<br>相手に矢印は向けない</div>
-          <div class="shutter-msg-sub">自分の中にあるものだけを見ていこう</div>
+          <div class="shutter-msg-title">ここから先は、<br>相手を責めることはできないよ</div>
+          <div class="shutter-msg-sub">全部、自分の中で起きてることを見ていこう</div>
         </div>
       </div>
     </div>
 
-    <!-- 3. 事実 -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">3</div>
         <div>
           <div class="field-label">事実</div>
-          <div class="field-hint">感情を抜いたら、何が起きてた？</div>
+          <div class="field-hint">実際に起きたこと・相手が言ったこと</div>
         </div>
       </div>
-      <textarea id="fact" rows="4" placeholder="例：夫はスマホを見ながら「うん」と言った"></textarea>
-      <div class="kotz">💡 カメラで撮ったような映像で切り取ろう<br>感情・判断・想像は入れない。時間・言葉・行動だけ</div>
+      <textarea id="fact" rows="4" placeholder="旦那が「ちゃんと見てないの？」と言った"></textarea>
+      <div class="kotz kotz-warn">⚠️ 自分の解釈が入ってないか、よく見てね！<br><br>
+        「遅刻した」は<b>事実じゃない</b>よ<br>
+        事実は「<b>8時35分に校門にいた</b>」<br>
+        遅刻かどうかは学校が決めたことだから、学校が変われば変わる<br><br>
+        <b>時間・回数・言われたことばそのまま</b><br>
+        ここまで解像度を上げられると、ものごとがかなりフラットに見えてくるよ</div>
     </div>
 
-    <!-- 4. 解釈 -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">4</div>
         <div>
           <div class="field-label">解釈</div>
-          <div class="field-hint">私はそれをどう受け取った？どう捉えた？</div>
+          <div class="field-hint">その事実に、どんな意味づけをした？<br>相手はどんなつもりでそれをしたと思った？<br>何をされたと思った？<br>まるで〇〇と言われたように感じた？</div>
         </div>
       </div>
-      <textarea id="kaishaku" rows="4" placeholder="例：私は、無視されたと思った
-私は、私に興味がないんだと思った"></textarea>
-      <div class="kotz">💡 「私は〇〇と思った／感じた」の形で書こう<br>相手の話ではなく、私がどう受け取ったか</div>
+      <textarea id="kaishaku" rows="4" placeholder="親の責任だと言われてるように感じた&#10;私がしたことが間違ってるんだと思った"></textarea>
+      <div class="kotz kotz-warn">⚠️ ここは<b>感情を書く欄じゃない</b>よ。<br>
+        「悲しい」じゃなくて、<b>その事実をどう受け取ったか</b>。感情は⑥で出すからね</div>
     </div>
 
-    <!-- 5. 前提 -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">5</div>
         <div>
-          <div class="field-label">前提（思い込み）</div>
-          <div class="field-hint">なぜ私はそう受け取るのか？どこから来てる？</div>
+          <div class="field-label">どんな扱い？</div>
+          <div class="field-hint">それって、自分がどんな扱いを受けたことになる？</div>
         </div>
       </div>
-      <textarea id="belief" rows="3" placeholder="例：「私の話は聞いてもらえない」という思い込みがある"></textarea>
-      <div class="kotz">💡 どんな経験（過去）や思い込みが影響していると思う？<br>どうせ〇〇だ　いつも私は〇〇　〇〇すべき</div>
+      <textarea id="atsukai" rows="4" placeholder="悪者扱いされた"></textarea>
+      <div class="kotz">💭 ひとことで言うと、で考えてみて<br>例：雑・適当・都合いい・奴隷・無視・乱暴・もの・邪魔・後回し・いない扱い・見下された</div>
     </div>
 
-    <!-- 6. 本当はどうしたかった？ -->
     <div class="field-card">
       <div class="field-header">
         <div class="field-num">6</div>
         <div>
-          <div class="field-label">本当はどうしたかった？</div>
-          <div class="field-hint">私は何を我慢した？</div>
+          <div class="field-label">感情</div>
+          <div class="field-hint">そう扱われたら、どんな気持ちがする？</div>
         </div>
       </div>
-      <textarea id="honne" rows="3" placeholder="例：「ちゃんと目を見て話を聞いてほしかった」"></textarea>
-      <div class="kotz">💡 「本当は〇〇したかった／してほしかった」<br>何を大切にしたかった？どうなることを諦めた？</div>
+      <textarea id="kanjo" rows="4" placeholder="悲しい&#10;&#10;どうして悲しいかっていうと、&#10;日頃の頑張りをわかってもらえてない気がする"></textarea>
+      <div class="kotz">💗 それが<b>姫の声</b>。<br>
+        ひとこと書けたら、<b>「どうしてそう感じるんだろう？」</b>まで下りてみて。<br>
+        そこまで出ると、⑦がすっと出てくるよ</div>
     </div>
 
-    <!-- 7. 気づき・行動 -->
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-num">7</div>
+        <div>
+          <div class="field-label">自分にしてない？</div>
+          <div class="field-hint">その扱い、自分が自分にしてない？　何を我慢した？　何を諦めた？</div>
+        </div>
+      </div>
+      <textarea id="jibun" rows="4" placeholder="私も「私がやらなきゃ」って自分に押しつけてた&#10;しんどいって言うのを我慢した&#10;分かってもらうのを諦めた"></textarea>
+      <div class="kotz">💭 まわりの目を気にして、自己犠牲したりしなかった？<br>
+        自分の気持ちより、相手の気持ちを優先しなかった？</div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-num">8</div>
+        <div>
+          <div class="field-label">目的</div>
+          <div class="field-hint">本当は、どうしたかった？　本当は、なんて言いたかった？</div>
+        </div>
+      </div>
+      <textarea id="honne" rows="4" placeholder="ねぎらいの言葉をかけてほしかった&#10;一緒に対策を考えたい&#10;&#10;大切にしたかったのは、ふたりで育てていること"></textarea>
+      <div class="kotz">💭 書けたら、もうひと押し。<br>
+        「<b>そこで、何を大切にしたかった？</b>」まで下りると、自分の価値観が見えてくるよ</div>
+    </div>
+
+    <div class="field-card">
+      <div class="field-header">
+        <div class="field-num">9</div>
+        <div>
+          <div class="field-label">行動</div>
+          <div class="field-hint">目的を叶えるために、できることは何？</div>
+        </div>
+      </div>
+      <textarea id="insight" rows="4" placeholder="話し合う時間を取る&#10;今日あったこと、自分から話してみる"></textarea>
+      <div class="kotz">💭 大きく変えようとしなくていい。<b>自分の中でできる小さな一歩でOK</b></div>
+    </div>
+
     <div class="field-card">
       <div class="field-header">
         <div class="field-num" style="background:#EDF5F1;color:#7A9E8E">✦</div>
         <div>
-          <div class="field-label">気づき・行動</div>
-          <div class="field-hint">気づいたこと＋できる小さな一歩</div>
+          <div class="field-label">気づき・前提</div>
+          <div class="field-hint">どんな思い込みがあった？　何を正解にしてた？<br>どうなることを叶えてた？　何の証拠集めをしてた？</div>
         </div>
       </div>
-      <textarea id="insight" rows="4" placeholder="例：また「無視された」と解釈してたことに気づいた。まず自分で自分の話をちゃんと聴いてみよう"></textarea>
-      <div class="kotz">💡 大きく変えようとしなくていい。自分の中でできることからでOK</div>
+      <textarea id="belief" rows="4" placeholder="旦那にひどいこと言われたと思ってたけど、&#10;そう意味づけしたのは自分だった&#10;&#10;そう受け取る背景には&#10;「どうせわかってもらえない」前提があるかも"></textarea>
+      <div class="kotz">💭 ここがクリアリングの入り口になる</div>
     </div>
 
   </div><!-- /form-jiji -->
@@ -719,6 +764,8 @@
     <div class="detail-date" id="detail-date"></div>
   </div>
   <div id="detail-content"></div>
+  <button class="btn btn-loop" id="detail-loop" style="display:none;margin-bottom:12px"
+          onclick="startLoop()">まだモヤが残ってる</button>
   <div class="detail-actions">
     <button class="btn-del"       onclick="deleteEntry()">削除</button>
     <button class="btn-edit"      onclick="editEntry()">編集</button>
@@ -773,7 +820,16 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.08.18';
+  const APP_VERSION = '2026.09.20';
+
+  // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
+  // それ以外はそのまま同じ欄に収まる
+  const JIJI_FIELDS = [
+    ['dekigoto','出来事'], ['emotion','要因'], ['fact','事実'], ['kaishaku','解釈'],
+    ['atsukai','どんな扱い？'], ['kanjo','感情（姫の声）'], ['jibun','自分にしてない？'],
+    ['honne','目的'], ['insight','行動'], ['belief','気づき・前提'],
+  ];
+  const JIJI_IDS = JIJI_FIELDS.map(f => f[0]);
 
   // 配信元から最新のHTMLだけを取り直してバージョンを比べる
   async function checkForUpdate() {
@@ -1207,7 +1263,8 @@
           return `<div class="history-item ${isGn ? 'gn' : 'jiji'}" onclick="showDetail(${globalIdx})">
             <div class="history-meta">
               <span class="history-type-badge ${isGn ? 'badge-gn' : 'badge-jiji'}">${isGn ? 'G&N' : '事実と解釈'}</span>
-              ${e.lineSent ? '<span style="font-size:11px;color:var(--green)">📲 送信済み</span>' : ''}
+              ${!isGn && e.loopNo > 1 ? `<span class="loop-badge">${e.loopNo}周目</span>` : ''}
+            ${e.lineSent ? '<span style="font-size:11px;color:var(--green)">📲 送信済み</span>' : ''}
             </div>
             <div class="history-title">${title}</div>
           </div>`;
@@ -1238,16 +1295,17 @@
         free:   document.getElementById('gn-free').value.trim(),
       };
     }
-    return {
-      id: Date.now(), date: entryDate, type: 'jiji',
-      dekigoto: document.getElementById('dekigoto').value.trim(),
-      emotion:  document.getElementById('emotion').value.trim(),
-      fact:     document.getElementById('fact').value.trim(),
-      kaishaku: document.getElementById('kaishaku').value.trim(),
-      belief:   document.getElementById('belief').value.trim(),
-      honne:    document.getElementById('honne').value.trim(),
-      insight:  document.getElementById('insight').value.trim(),
-    };
+    const entry = { id: Date.now(), date: entryDate, type: 'jiji' };
+    JIJI_IDS.forEach(id => entry[id] = document.getElementById(id).value.trim());
+    // 周回。「まだモヤが残ってる」から始めたときは前の記録にぶら下げる
+    if (loopFrom) {
+      entry.rootId = loopFrom.rootId || loopFrom.id;
+      entry.loopNo = (loopFrom.loopNo || 1) + 1;
+    } else {
+      entry.rootId = entry.id;
+      entry.loopNo = 1;
+    }
+    return entry;
   }
 
   async function saveEntry() {
@@ -1324,15 +1382,13 @@
     const honne    = entry.honne    || entry.purpose || '';
     const insight  = entry.insight  || entry.action  || '';
 
-    let text = `【事実と解釈ワーク】${dayStr}${dateStr}\n\n`;
-    if (dekigoto)       text += `📌 出来事\n${dekigoto}\n\n`;
-    if (entry.emotion)  text += `💗 感情\n${entry.emotion}\n\n`;
-    text += `🔍 ── 俯瞰 ──\n\n`;
-    if (entry.fact)     text += `✅ 事実\n${entry.fact}\n\n`;
-    if (entry.kaishaku) text += `💭 解釈\n${entry.kaishaku}\n\n`;
-    if (entry.belief)   text += `🔍 前提・思い込み\n${entry.belief}\n\n`;
-    if (honne)          text += `💙 本当はどうしたかった？\n${honne}\n\n`;
-    if (insight)        text += `✨ 気づき・行動\n${insight}\n\n`;
+    const loopStr = entry.loopNo > 1 ? `（${entry.loopNo}周目）` : '';
+    let text = `【事実と解釈ワーク】${loopStr}${dayStr}${dateStr}\n\n`;
+    const legacy = { dekigoto, honne, insight };
+    JIJI_FIELDS.forEach(([id, label]) => {
+      const v = entry[id] || legacy[id] || '';
+      if (v) text += `【${label}】\n${v}\n\n`;
+    });
     return text.trimEnd();
   }
 
@@ -1458,10 +1514,9 @@
         document.getElementById(id).value = '';
       });
     } else {
-      ['dekigoto','emotion','fact','kaishaku','belief','honne','insight'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      JIJI_IDS.forEach(id => { document.getElementById(id).value = ''; });
       resetShutter();
+      endLoop();
     }
     localStorage.removeItem(DRAFT_KEY);
   }
@@ -1520,15 +1575,15 @@
         { label: '自由欄',     value: e.free   },
       ];
     } else {
-      sections = [
-        { label: '出来事',              value: e.dekigoto || e.moya    },
-        { label: '感情',                value: e.emotion               },
-        { label: '事実',                value: e.fact                  },
-        { label: '解釈',                value: e.kaishaku              },
-        { label: '前提・思い込み',      value: e.belief                },
-        { label: '本当はどうしたかった？', value: e.honne || e.purpose },
-        { label: '気づき・行動',        value: e.insight || e.action   },
-      ];
+      const legacy = { dekigoto: e.moya, honne: e.purpose, insight: e.action };
+      sections = JIJI_FIELDS.map(([id, label]) =>
+        ({ label, value: e[id] || legacy[id] || '' }));
+    }
+
+    const loopBtn = document.getElementById('detail-loop');
+    if (loopBtn) loopBtn.style.display = (e.type === 'gn') ? 'none' : 'block';
+    if (e.loopNo > 1) {
+      document.getElementById('detail-date').textContent += '  ・ ' + e.loopNo + '周目';
     }
 
     document.getElementById('detail-content').innerHTML = sections
@@ -1561,13 +1616,12 @@
       document.getElementById('gn-kansha').value = e.kansha || '';
       document.getElementById('gn-free').value   = e.free   || '';
     } else {
-      document.getElementById('dekigoto').value = e.dekigoto || '';
-      document.getElementById('emotion').value  = e.emotion  || '';
-      document.getElementById('fact').value     = e.fact     || '';
-      document.getElementById('kaishaku').value = e.kaishaku || '';
-      document.getElementById('belief').value   = e.belief   || '';
-      document.getElementById('honne').value    = e.honne    || '';
-      document.getElementById('insight').value  = e.insight  || '';
+      JIJI_IDS.forEach(id => { document.getElementById(id).value = e[id] || ''; });
+      // 旧版の記録はキーが違うものがある
+      if (!e.dekigoto && e.moya)   document.getElementById('dekigoto').value = e.moya;
+      if (!e.honne   && e.purpose) document.getElementById('honne').value    = e.purpose;
+      if (!e.insight && e.action)  document.getElementById('insight').value  = e.action;
+      if (e.fact || e.kaishaku) triggerShutter();
     }
     editingId = e.id;
     localStorage.removeItem(DRAFT_KEY);
@@ -1612,18 +1666,12 @@
     const draft = {
       mode:     currentMode,
       date:     document.getElementById('entry-date').value,
-      dekigoto: document.getElementById('dekigoto').value,
-      emotion:  document.getElementById('emotion').value,
-      fact:     document.getElementById('fact').value,
-      kaishaku: document.getElementById('kaishaku').value,
-      belief:   document.getElementById('belief').value,
-      honne:    document.getElementById('honne').value,
-      insight:  document.getElementById('insight').value,
       dekita:   document.getElementById('gn-dekita').value,
       kizuki:   document.getElementById('gn-kizuki').value,
       kansha:   document.getElementById('gn-kansha').value,
       free:     document.getElementById('gn-free').value,
     };
+    JIJI_IDS.forEach(id => draft[id] = document.getElementById(id).value);
     draft.savedAt = new Date().toISOString();
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
   }
@@ -1643,9 +1691,10 @@
     const d = JSON.parse(raw);
     if (d.mode === 'gn' || d.mode === 'jiji') setMode(d.mode);
     if (d.date) document.getElementById('entry-date').value = d.date;
-    ['dekigoto','emotion','fact','kaishaku','belief','honne','insight'].forEach(id => {
+    JIJI_IDS.forEach(id => {
       if (d[id] !== undefined) document.getElementById(id).value = d[id];
     });
+    if (d.fact || d.kaishaku) triggerShutter();   // 書きかけなら開いた状態で戻す
     ['dekita','kizuki','kansha','free'].forEach(id => {
       if (d[id] !== undefined) document.getElementById('gn-' + id).value = d[id];
     });
@@ -1665,6 +1714,34 @@
       actions.style.display = keyboardOpen ? 'none' : 'flex';
       if (!keyboardOpen) actions.style.flexDirection = 'column';
     });
+  }
+
+  // ===== 周回 =====
+  let loopFrom = null;
+
+  function startLoop() {
+    const e = currentEntry;
+    if (!e) return;
+    loopFrom = e;
+    setMode('jiji');
+    showView('write');
+    JIJI_IDS.forEach(id => { document.getElementById(id).value = ''; });
+    resetShutter();
+    const n = (e.loopNo || 1) + 1;
+    const b = document.getElementById('loop-banner');
+    b.style.display = 'block';
+    b.innerHTML =
+      '<b style="color:#C4827A">もう一周します（' + n + '周目）</b><br>' +
+      'さっき出した「できること」、行動できそう？　不安残る？<br>' +
+      'モヤっとしたなら、そのモヤを書いてみて。それが次の入り口だから。<br>' +
+      '全部の欄を埋めなくても大丈夫。必要なとこだけ書いてね。';
+    window.scrollTo(0, 0);
+  }
+
+  function endLoop() {
+    loopFrom = null;
+    const b = document.getElementById('loop-banner');
+    if (b) b.style.display = 'none';
   }
 
   function triggerShutter() {

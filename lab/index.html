@@ -114,6 +114,7 @@
   .btn-main { background: var(--accent); color: #fff; }
   .btn-sub { background: #fff; color: var(--mid); border: 1px solid var(--border); }
   .btn-loop { background: var(--dark); color: #fff; }
+  .btn-line { background: #06C755; color: #fff; }
   .actions { display: flex; flex-direction: column; gap: 9px; margin-top: 18px; }
 
   .banner {
@@ -135,6 +136,11 @@
   .loop-text.none { color: #C9C0B8; }
 
   .empty { text-align: center; color: var(--light); font-size: 13.5px; padding: 50px 20px; line-height: 1.8; }
+  .notice {
+    background: var(--green-light); color: #4C6B5D; border: 1px solid #D5E5DC;
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+    font-size: 12.5px; line-height: 1.7;
+  }
 
   .detail-sec { margin-bottom: 15px; }
   .detail-lb { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
@@ -162,6 +168,11 @@
 
 <div class="wrap">
 
+  <div class="notice" id="no-store" style="display:none">
+    📋 このページは<b>下書き用</b>だよ<br>
+    書けたら「LINEに送る」で残してね
+  </div>
+
   <!-- ========== 書く ========== -->
   <div class="view on" id="v-write">
 
@@ -173,14 +184,14 @@
     <div class="step">
       <div class="step-head"><div class="num">1</div>
         <div><h3>出来事</h3><div class="q">何があった？　何にモヤモヤする？</div></div></div>
-      <textarea id="f1" placeholder="イラッとしたこと、モヤモヤしたこと、嫌だったこと"></textarea>
+      <textarea id="f1" placeholder="子どもが宿題やってなくて、&#10;旦那に「ちゃんと見てないの？」って言われた"></textarea>
       <div class="hint">💭 事実も気持ちも混ざっていていい。思い出したまま書いて</div>
     </div>
 
     <div class="step">
       <div class="step-head"><div class="num">2</div>
-        <div><h3>要因</h3><div class="q">何にイラッとした？　何が嫌だった？</div></div></div>
-      <textarea id="f2" placeholder="◯◯が△△って言ったから&#10;◯◯してくれなかったから"></textarea>
+        <div><h3>要因</h3><div class="q">何にイラモヤした？　何が嫌だった？</div></div></div>
+      <textarea id="f2" placeholder="言うだけで自分はやらないのに、なんで私だけ？&#10;私だって毎日いっぱいいっぱいなのに"></textarea>
       <div class="hint">💭 文句でも怒りでも、そのまま全部出してOK。<b>ここが最後だよ</b></div>
     </div>
 
@@ -196,14 +207,22 @@
       <div class="step" id="step3">
         <div class="step-head"><div class="num">3</div>
           <div><h3>事実</h3><div class="q">実際に起きたこと・相手が言ったこと</div></div></div>
-        <textarea id="f3" placeholder="感情を抜いて、事実だけ"></textarea>
-        <div class="hint">💭 誰が見ても同じになることだけ</div>
+        <textarea id="f3" placeholder="旦那が「ちゃんと見てないの？」と言った"></textarea>
+        <div class="hint warn">⚠️ 自分の解釈が入ってないか、よく見てね！<br><br>
+          「遅刻した」は<b>事実じゃない</b>よ<br>
+          事実は「<b>8時35分に校門にいた</b>」<br>
+          遅刻かどうかは学校が決めたことだから、学校が変われば変わる<br><br>
+          <b>時間・回数・言われたことばそのまま</b><br>
+          ここまで解像度を上げられると、ものごとがかなりフラットに見えてくるよ</div>
       </div>
 
       <div class="step">
         <div class="step-head"><div class="num">4</div>
-          <div><h3>解釈</h3><div class="q">その事実に、どんな意味づけをした？　何をされたと思った？</div></div></div>
-        <textarea id="f4" placeholder="無視されたと思った&#10;どうでもいいと思われてると思った"></textarea>
+          <div><h3>解釈</h3><div class="q">その事実に、どんな意味づけをした？<br>
+              相手はどんなつもりでそれをしたと思った？<br>
+              何をされたと思った？<br>
+              まるで〇〇と言われたように感じた？</div></div></div>
+        <textarea id="f4" placeholder="親の責任だと言われてるように感じた&#10;私がしたことが間違ってるんだと思った"></textarea>
         <div class="hint warn">⚠️ ここは<b>感情を書く欄じゃない</b>よ。<br>
           「悲しい」じゃなくて、<b>その事実をどう受け取ったか</b>。感情は⑥で出すからね</div>
       </div>
@@ -211,28 +230,32 @@
       <div class="step">
         <div class="step-head"><div class="num">5</div>
           <div><h3>どんな扱い？</h3><div class="q">それって、自分がどんな扱いを受けたことになる？</div></div></div>
-        <textarea id="f5" placeholder="雑な扱い／都合のいい扱い／存在否定"></textarea>
-        <div class="hint">💭 ひとことで言うと、で考えてみて</div>
+        <textarea id="f5" placeholder="悪者扱いされた"></textarea>
+        <div class="hint">💭 ひとことで言うと、で考えてみて<br>
+          例：雑・適当・都合いい・奴隷・無視・乱暴・もの・邪魔・後回し・いない扱い・見下された</div>
       </div>
 
       <div class="step">
         <div class="step-head"><div class="num">6</div>
           <div><h3>感情</h3><div class="q">そう扱われたら、どんな気持ちがする？</div></div></div>
-        <textarea id="f6" placeholder="悲しい／さみしい／悔しい"></textarea>
-        <div class="hint">💗 それが<b>姫の声</b></div>
+        <textarea id="f6" placeholder="悲しい&#10;&#10;どうして悲しいかっていうと、&#10;日頃の頑張りをわかってもらえてない気がする"></textarea>
+        <div class="hint">💗 それが<b>姫の声</b>。<br>
+          ひとこと書けたら、<b>「どうしてそう感じるんだろう？」</b>まで下りてみて。<br>
+          そこまで出ると、⑦がすっと出てくるよ</div>
       </div>
 
       <div class="step">
         <div class="step-head"><div class="num">7</div>
-          <div><h3>自分にもしてない？</h3><div class="q">その扱い、自分が自分にもしてない？　何を我慢した？</div></div></div>
-        <textarea id="f7" placeholder="私も自分の気持ちを後回しにしてた&#10;言いたいことを我慢した"></textarea>
-        <div class="hint">💭 責める欄じゃないよ。<b>気づく</b>ための欄</div>
+          <div><h3>自分にしてない？</h3><div class="q">その扱い、自分が自分にしてない？　何を我慢した？　何を諦めた？</div></div></div>
+        <textarea id="f7" placeholder="私も「私がやらなきゃ」って自分に押しつけてた&#10;しんどいって言うのを我慢した&#10;分かってもらうのを諦めた"></textarea>
+        <div class="hint">💭 まわりの目を気にして、自己犠牲したりしなかった？<br>
+          自分の気持ちより、相手の気持ちを優先しなかった？</div>
       </div>
 
       <div class="step">
         <div class="step-head"><div class="num">8</div>
           <div><h3>目的</h3><div class="q">本当は、どうしたかった？　本当は、なんて言いたかった？</div></div></div>
-        <textarea id="f8" placeholder="ただ気づいてほしかった&#10;「ありがとう」って言ってほしかった&#10;&#10;大切にしたかったのは、認めてもらうこと"></textarea>
+        <textarea id="f8" placeholder="ねぎらいの言葉をかけてほしかった&#10;一緒に対策を考えたい&#10;&#10;大切にしたかったのは、ふたりで育てていること"></textarea>
         <div class="hint">💭 書けたら、もうひと押し。<br>
           「<b>そこで、何を大切にしたかった？</b>」まで下りると、自分の価値観が見えてくるよ</div>
       </div>
@@ -240,14 +263,15 @@
       <div class="step">
         <div class="step-head"><div class="num">9</div>
           <div><h3>行動</h3><div class="q">目的を叶えるために、できることは何？</div></div></div>
-        <textarea id="f9" placeholder="次は自分から言ってみる"></textarea>
+        <textarea id="f9" placeholder="話し合う時間を取る&#10;今日あったこと、自分から話してみる"></textarea>
         <div class="hint">💭 大きく変えようとしなくていい。<b>自分の中でできる小さな一歩でOK</b></div>
       </div>
 
       <div class="step">
         <div class="step-head"><div class="num">10</div>
-          <div><h3>気づき・前提</h3><div class="q">どんな前提があったのかな</div></div></div>
-        <textarea id="f10" placeholder="どうせ私は分かってもらえない&#10;言っても無駄"></textarea>
+          <div><h3>気づき・前提</h3><div class="q">どんな思い込みがあった？　何を正解にしてた？<br>
+              どうなることを叶えてた？　何の証拠集めをしてた？</div></div></div>
+        <textarea id="f10" placeholder="旦那にひどいこと言われたと思ってたけど、&#10;そう意味づけしたのは自分だった&#10;&#10;そう受け取る背景には&#10;「どうせわかってもらえない」前提があるかも"></textarea>
         <div class="hint">💭 ここがクリアリングの入り口になる</div>
       </div>
 
@@ -266,6 +290,7 @@
     <button class="back" onclick="show('list')">← 戻る</button>
     <div id="detail"></div>
     <div class="actions">
+      <button class="btn btn-line" onclick="sendToLine()">LINEに送る</button>
       <button class="btn btn-loop" onclick="startLoop()">まだモヤが残ってる</button>
       <button class="btn btn-sub" onclick="removeEntry()">この記録を削除</button>
     </div>
@@ -283,7 +308,7 @@
   const FIELDS = ['f1','f2','f3','f4','f5','f6','f7','f8','f9','f10'];
   const LABELS = {
     f1:'出来事', f2:'要因', f3:'事実', f4:'解釈', f5:'どんな扱い？',
-    f6:'感情（姫の声）', f7:'自分にもしてない？', f8:'目的',
+    f6:'感情（姫の声）', f7:'自分にしてない？', f8:'目的',
     f9:'行動', f10:'気づき・前提'
   };
 
@@ -301,11 +326,29 @@
     };
   }
 
+  // 端末に保存できない環境（アプリの中のビューアなど）がある。
+  // そこでも画面が止まらないように、書いたものは手元にも持っておく
+  let memory = null;
+  const canStore = (function () {
+    try { localStorage.setItem(KEY + ':test', '1'); localStorage.removeItem(KEY + ':test'); return true; }
+    catch (e) { return false; }
+  })();
+
+  function readRaw() {
+    if (memory) return memory;
+    try { memory = JSON.parse(localStorage.getItem(KEY) || '[]'); }
+    catch (e) { memory = []; }
+    if (!Array.isArray(memory)) memory = [];   // 中身が壊れていても画面は動かす
+    return memory;
+  }
+  function writeRaw(list) {
+    memory = list;                                        // まず手元に置く
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
   const Store = {
     all() {
-      let list;
-      try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); }
-      catch (e) { list = []; }
+      const list = readRaw();
       // 同じidが複数あっても1件に畳む
       const map = {};
       for (const e of list) if (e && e.id) map[String(e.id)] = migrate(e);
@@ -333,7 +376,7 @@
         .filter(e => String(e.rootId || e.id) === String(rootId))
         .sort((a, b) => a.loopNo - b.loopNo);
     },
-    write(list) { localStorage.setItem(KEY, JSON.stringify(list)); },
+    write(list) { writeRaw(list); },
     // 同じミリ秒に2件保存してもidがぶつからないようにする
     newId() {
       const used = new Set(this.all().map(e => Number(e.id)));
@@ -381,11 +424,12 @@
       '<button class="reopen" onclick="reopenShutter()">まだ出し切れてない</button>' +
       '</div>';
     document.getElementById('after').classList.add('open');
-    // ③の入力欄が画面の上に来るところまでだけスクロールする
+    // シャッターのことばを読んでから③に入ってほしいので、
+    // ③ではなくシャッター自体が画面の上に来るところで止める
     setTimeout(() => {
-      const step3  = document.getElementById('step3');
+      const zone   = document.getElementById('shutter-zone');
       const header = document.querySelector('header').offsetHeight;
-      const top    = step3.getBoundingClientRect().top + window.scrollY - header - 12;
+      const top    = zone.getBoundingClientRect().top + window.scrollY - header - 12;
       window.scrollTo({ top, behavior: 'smooth' });
     }, 120);
   }
@@ -423,7 +467,9 @@
     Store.add(entry);
     clearForm(false);
     toast(entry.loopNo > 1 ? '✅ ' + entry.loopNo + '周目を保存しました' : '✅ 保存しました');
-    show('list');
+    // 履歴一覧ではなく、いま書いた記録そのものを出す。
+    // 「まだモヤが残ってる」がその場にあるので、続けて何周でも回せる
+    openDetail(entry.id);
   }
 
   function clearForm(withToast) {
@@ -444,8 +490,9 @@
     const n = (e.loopNo || 1) + 1;
     document.getElementById('loop-banner').style.display = 'block';
     document.getElementById('loop-banner-sub').innerHTML =
-      'さっき出した「できること」、やる気になった？<br>' +
+      'さっき出した「できること」、行動できそう？　不安残る？<br>' +
       'モヤっとしたなら、そのモヤを書いてみて。それが次の入り口だから。<br>' +
+      '全部の欄を埋めなくても大丈夫。必要なとこだけ書いてね。<br>' +
       '<b style="color:var(--accent)">これが ' + n + ' 周目</b>';
     show('write');
   }
@@ -509,6 +556,93 @@
     show('list');
   }
 
+  // ===== LINEに送る =====
+  // 日本語1文字はURL上で9文字（%E3%81%82）になる。長い記録だとURLが
+  // サーバーの上限を超えて 414 Request-URI Too Large になるため上限を設ける
+  const LINE_URL_LIMIT = 5000;
+
+  function isTooLongForLine(text) {
+    return encodeURIComponent(text).length > LINE_URL_LIMIT;
+  }
+
+  function buildLineText(e) {
+    const d = new Date(e.date);
+    let t = '📝 事実と解釈ワーク（' + (e.loopNo || 1) + '周目）\n';
+    t += (d.getMonth() + 1) + '月' + d.getDate() + '日\n\n';
+    FIELDS.forEach(f => {
+      if (!e[f]) return;
+      t += '【' + LABELS[f] + '】\n' + e[f] + '\n\n';
+    });
+    return t.trimEnd();
+  }
+
+  // クリック直後に同期的に実行すること。await をはさむとブラウザの
+  // ユーザー操作判定が切れてコピーが失敗する
+  function copyTextSync(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (!ok && navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      return ok;
+    } catch (err) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      return false;
+    }
+  }
+
+  // 端末の共有機能に本文を直接渡す。URLを経由しないので文字数の上限がない。
+  // navigator.share はタップ直後にしか呼べないので、待たずに即座に呼ぶ
+  function tryNativeShare(text) {
+    const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+    if (!isMobile || !navigator.share) return false;
+    navigator.share({ text }).catch(err => {
+      if (err && err.name === 'AbortError') return;   // 閉じただけ
+      copyTextSync(text);
+      toast('📋 コピーしたよ！LINEに貼り付けてね');
+    });
+    return true;
+  }
+
+  // アプリの中のビューアだと、外のアプリへの画面遷移が止められることがある。
+  // 新しいタブで開く方法も試して、どちらもダメなら貼り付けてもらう
+  function openLine(url) {
+    try { if (window.open(url, '_blank')) return true; } catch (err) {}
+    try { location.href = url; return true; } catch (err) {}
+    return false;
+  }
+
+  function sendToLine() {
+    const e = Store.byId(currentId);
+    if (!e) return;
+    const text     = buildLineText(e);
+    const tooLong  = isTooLongForLine(text);
+    const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+
+    if (tooLong && tryNativeShare(text)) return;
+
+    // 何が起きても貼り付けられるように、まずコピーしておく
+    copyTextSync(text);
+
+    if (isMobile && !tooLong) {
+      toast('📋 コピーしたよ！LINEを開くね');
+      openLine('https://line.me/R/share?text=' + encodeURIComponent(text));
+      return;
+    }
+    if (isMobile) {
+      toast('📋 長いのでコピーしたよ！LINEで貼り付けてね');
+      setTimeout(() => openLine('https://line.me/R/nv/chat'), 1600);
+      return;
+    }
+    toast('📋 コピーしたよ！LINEに貼り付けてね');
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"]/g, c =>
       ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -529,6 +663,17 @@
     if (document.visibilityState === 'visible') resetShutterIfEmpty();
   });
 
+  // 例（placeholder）が2行しか見えないと、下の行に気づいてもらえない。
+  // 例の行数に合わせて、欄の高さを最初から広げておく
+  function fitToPlaceholder() {
+    document.querySelectorAll('textarea').forEach(t => {
+      const lines = (t.placeholder.match(/\n/g) || []).length + 1;
+      t.style.minHeight = Math.max(82, Math.round(lines * 25.5) + 26) + 'px';
+    });
+  }
+
+  if (!canStore) document.getElementById('no-store').style.display = 'block';
+  fitToPlaceholder();
   resetShutterIfEmpty();
   renderList();
 </script>

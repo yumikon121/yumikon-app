@@ -253,6 +253,7 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
+    flex-wrap: wrap;
     letter-spacing: 0.5px;
     transition: transform 0.15s, box-shadow 0.15s;
     box-shadow: 0 4px 12px rgba(60,52,48,0.25);
@@ -260,6 +261,18 @@
   .shutter-btn:active { transform: scale(0.97); }
   .shutter-btn.open   { background: linear-gradient(135deg, #7A9E8E 0%, #5A8070 100%); }
   .shutter-arrow { font-size: 11px; transition: transform 0.3s; }
+  /* サブ文言はアイコンや矢印と同じ行に並ばないよう、まるごと次の行へ送る */
+  .shutter-sub {
+    flex-basis: 100%; font-size: 11.5px; font-weight: 400;
+    color: rgba(255,255,255,0.7); letter-spacing: 0;
+  }
+  /* 閉じたあとは「出し切ろう」は役目が終わっているので隠す */
+  .shutter-btn.open .shutter-sub { display: none; }
+  .shutter-reopen {
+    margin-top: 14px; background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.8);
+    border: none; border-radius: 999px; font-family: inherit;
+    font-size: 12px; padding: 8px 18px; cursor: pointer;
+  }
   .shutter-btn.open .shutter-arrow { transform: rotate(180deg); }
 
   .shutter-msg {
@@ -267,16 +280,18 @@
     overflow: hidden;
     transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .shutter-msg.show { max-height: 160px; }
+  .shutter-msg.show { max-height: 260px; }
   .shutter-msg-inner {
     background: linear-gradient(135deg, #3C3430 0%, #2E2622 100%);
     border-radius: 0 0 14px 14px;
     padding: 16px 20px 18px;
     text-align: center;
   }
+  /* 文の途中で折り返さないように、意味のまとまりで区切る */
+  .shutter-msg-title span { display: inline-block; }
   .shutter-msg-title {
     color: white;
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     line-height: 1.4;
     margin-bottom: 8px;
@@ -582,8 +597,9 @@
       </button>
       <div class="shutter-msg" id="shutter-msg">
         <div class="shutter-msg-inner">
-          <div class="shutter-msg-title">ここから先は、<br>相手を責めることはできないよ</div>
+          <div class="shutter-msg-title"><span>ここから先は、</span><span>相手を責めることは</span><span>できないよ</span></div>
           <div class="shutter-msg-sub">全部、自分の中で起きてることを見ていこう</div>
+          <button type="button" class="shutter-reopen" onclick="reopenShutter()">まだ出し切れてない</button>
         </div>
       </div>
     </div>
@@ -820,7 +836,7 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.09.20';
+  const APP_VERSION = '2026.09.20b';
 
   // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
   // それ以外はそのまま同じ欄に収まる
@@ -1772,6 +1788,13 @@
       overlay.classList.remove('show');
       setTimeout(() => overlay.remove(), 500);
     }, 3000);
+  }
+
+  // ①②に書き足したくなったら、シャッターを開け直せる
+  function reopenShutter() {
+    resetShutter();
+    document.getElementById('emotion').closest('.field-card')
+      .scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function resetShutter() {

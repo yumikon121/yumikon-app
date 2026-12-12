@@ -841,7 +841,7 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.12.13a';
+  const APP_VERSION = '2026.12.13b';
 
   // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
   // それ以外はそのまま同じ欄に収まる
@@ -1106,7 +1106,7 @@
 
   // アプリに戻ってきたら、ほかの端末で書いたものを取りに行く
   // （これが無いと、スマホに古い内容が出たままになる）
-  let lastResync = 0;
+  var lastResync = 0;
   async function resyncOnReturn() {
     if (!supabaseUser) return;
     if (Date.now() - lastResync < 5000) return;   // 連打よけ
@@ -1760,12 +1760,11 @@
 
   // ---- 書きかけを、ほかの端末からも続けられるようにサーバーへ預ける ----
   // 入力のたびに送ると重いので、手が止まって3秒たったらまとめて送る
-  let draftTimer = null;
-  let draftSaving = false;
+  var draftTimer = null;
+  var draftSaving = false;
 
   function queueDraftUpload(draft) {
     if (!supabaseUser) return;
-    showDraftState('書いてる…');
     clearTimeout(draftTimer);
     draftTimer = setTimeout(() => uploadDraft(draft), 3000);
   }
@@ -1790,17 +1789,28 @@
   }
 
   // 「下書きを預けました」の小さい表示
+  // 上に出すとヘッダーのボタンに被るので下。出しっぱなしにせず数秒で消す
+  var draftStateTimer = null;
   function showDraftState(msg) {
     let el = document.getElementById('draft-state');
     if (!el) {
       el = document.createElement('div');
       el.id = 'draft-state';
-      el.style.cssText = 'position:fixed;top:8px;right:10px;z-index:250;background:rgba(60,52,48,.82);'
-        + 'color:#fff;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;pointer-events:none;';
+      el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:250;'
+        + 'background:rgba(60,52,48,.78);color:#fff;border-radius:999px;padding:5px 14px;'
+        + 'font-size:12px;font-weight:700;pointer-events:none;opacity:0;transition:opacity .3s;';
       document.body.appendChild(el);
     }
+    clearTimeout(draftStateTimer);
+    if (!msg) { el.style.opacity = '0'; el.style.display = 'none'; return; }
     el.textContent = msg;
-    el.style.display = msg ? 'block' : 'none';
+    el.style.display = 'block';
+    requestAnimationFrame(() => { el.style.opacity = '1'; });
+    const keep = msg.startsWith('⚠️') ? 5000 : 1800;
+    draftStateTimer = setTimeout(() => {
+      el.style.opacity = '0';
+      setTimeout(() => { el.style.display = 'none'; }, 350);
+    }, keep);
   }
 
   // サーバーに預けた書きかけを取りに行く（こっちのほうが新しければ使う）

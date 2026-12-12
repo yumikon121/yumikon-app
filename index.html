@@ -841,7 +841,7 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.12.13b';
+  const APP_VERSION = '2026.12.13c';
 
   // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
   // それ以外はそのまま同じ欄に収まる
@@ -1774,9 +1774,9 @@
     draftSaving = true;
     try {
       const { error } = await sb.auth.updateUser({ data: { workDraft: draft } });
-      showDraftState(error ? '⚠️ 下書きを預けられませんでした' : '下書きを預けました');
+      showDraftState(error ? '⚠️ 下書きを保存できませんでした' : '下書きを保存しました');
     } catch (e) {
-      showDraftState('⚠️ 下書きを預けられませんでした');
+      showDraftState('⚠️ 下書きを保存できませんでした');
     }
     draftSaving = false;
   }
@@ -1788,7 +1788,7 @@
     if (supabaseUser) sb.auth.updateUser({ data: { workDraft: null } });
   }
 
-  // 「下書きを預けました」の小さい表示
+  // 「下書きを保存しました」の小さい表示
   // 上に出すとヘッダーのボタンに被るので下。出しっぱなしにせず数秒で消す
   var draftStateTimer = null;
   function showDraftState(msg) {

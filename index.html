@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>YUMIコン ワークアプリ</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -25,7 +26,11 @@
   body {
     background: var(--bg);
     color: var(--dark);
-    font-family: -apple-system, 'Hiragino Sans', sans-serif;
+    font-family: 'Noto Sans JP', -apple-system, 'Hiragino Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
   body.mode-jiji { background: #FBF3F2; }
@@ -46,7 +51,7 @@
     justify-content: space-between;
     margin-bottom: 10px;
   }
-  .header-title { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+  .header-title { font-size: 16px; font-weight: 700; letter-spacing: 0.5px; }
 
   .nav-tabs { display: flex; gap: 6px; }
   .tab-btn {
@@ -55,7 +60,7 @@
     color: #D0C8C4;
     padding: 5px 12px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 13.5px;
     cursor: pointer;
     font-family: inherit;
   }
@@ -76,7 +81,7 @@
     border: 2px solid var(--border);
     background: white;
     color: var(--mid);
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
@@ -98,14 +103,14 @@
     flex-wrap: wrap;
     margin-bottom: 14px;
     color: var(--light);
-    font-size: 12px;
+    font-size: 13.5px;
   }
   .day-badge {
     background: var(--accent-light);
     color: var(--accent);
     border-radius: 20px;
     padding: 4px 14px;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
   }
   .day-badge.green { background: var(--green-light); color: var(--green); }
@@ -113,7 +118,7 @@
     background: none;
     border: none;
     color: var(--light);
-    font-size: 13px;
+    font-size: 14.5px;
     cursor: pointer;
     font-family: inherit;
     padding: 2px 6px;
@@ -130,24 +135,24 @@
     align-items: center;
     gap: 10px;
   }
-  .date-picker-label { font-size: 12px; color: var(--light); font-weight: 700; white-space: nowrap; }
+  .date-picker-label { font-size: 13.5px; color: var(--light); font-weight: 700; white-space: nowrap; }
   .date-picker-wrap input[type="date"] {
     border: none;
     background: none;
-    font-size: 14px;
+    font-size: 15.5px;
     font-family: inherit;
     color: var(--dark);
     outline: none;
     flex: 1;
   }
 
-  .kotz { margin-top: 8px; font-size: 11px; color: var(--light); line-height: 1.7; }
-  .kotz-warn { background: #F5EDEC; color: #8F574F; border-radius: 9px; padding: 10px 12px; font-size: 11.5px; }
+  .kotz { margin-top: 8px; font-size: 13px; color: var(--light); line-height: 1.7; }
+  .kotz-warn { background: #F5EDEC; color: #8F574F; border-radius: 9px; padding: 10px 12px; font-size: 13px; }
   .btn-loop { width: 100%; background: #3C3430; color: #fff; border: none; border-radius: 12px;
-    font-family: inherit; font-size: 15px; font-weight: 700; padding: 15px; cursor: pointer; }
-  .loop-badge { font-size: 11px; color: #C4827A; font-weight: 700; }
+    font-family: inherit; font-size: 16px; font-weight: 700; padding: 15px; cursor: pointer; }
+  .loop-badge { font-size: 13px; color: #C4827A; font-weight: 700; }
   .loop-banner { background: #F5EDEC; border: 1px solid #EBDAD7; border-radius: 12px;
-    padding: 13px 15px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.7; color: #7C7470; }
+    padding: 13px 15px; margin-bottom: 14px; font-size: 14px; line-height: 1.7; color: #7C7470; }
 
   /* フォームカード */
   .field-card {
@@ -163,26 +168,26 @@
     border-radius: 50%;
     background: var(--accent-light);
     color: var(--accent);
-    font-size: 13px; font-weight: 700;
+    font-size: 14.5px; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
   .field-num.green { background: var(--green-light); color: var(--green); }
-  .field-label { font-size: 15px; font-weight: 700; color: var(--dark); }
-  .field-hint  { font-size: 11px; color: var(--light); margin-top: 1px; }
+  .field-label { font-size: 16px; font-weight: 700; color: var(--dark); }
+  .field-hint  { font-size: 13px; color: var(--light); margin-top: 1px; }
 
   textarea {
     width: 100%;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px;
-    font-size: 14px;
+    font-size: 16px;
     font-family: inherit;
     color: var(--dark);
     background: var(--bg);
     resize: none;
-    min-height: 80px;
-    line-height: 1.6;
+    min-height: 88px;
+    line-height: 1.85;
     outline: none;
     transition: border-color 0.2s;
   }
@@ -233,7 +238,7 @@
   }
   .cheer-toast-sub {
     color: rgba(255,255,255,0.85);
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   /* シャッターボタン */
@@ -245,7 +250,7 @@
     border: none;
     border-radius: 14px;
     padding: 14px 20px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     font-family: inherit;
     cursor: pointer;
@@ -260,10 +265,10 @@
   }
   .shutter-btn:active { transform: scale(0.97); }
   .shutter-btn.open   { background: linear-gradient(135deg, #7A9E8E 0%, #5A8070 100%); }
-  .shutter-arrow { font-size: 11px; transition: transform 0.3s; }
+  .shutter-arrow { font-size: 13px; transition: transform 0.3s; }
   /* サブ文言はアイコンや矢印と同じ行に並ばないよう、まるごと次の行へ送る */
   .shutter-sub {
-    flex-basis: 100%; font-size: 11.5px; font-weight: 400;
+    flex-basis: 100%; font-size: 13px; font-weight: 400;
     color: rgba(255,255,255,0.7); letter-spacing: 0;
   }
   /* 閉じたあとは「出し切ろう」は役目が終わっているので隠す */
@@ -271,7 +276,7 @@
   .shutter-reopen {
     margin-top: 14px; background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.8);
     border: none; border-radius: 999px; font-family: inherit;
-    font-size: 12px; padding: 8px 18px; cursor: pointer;
+    font-size: 13.5px; padding: 8px 18px; cursor: pointer;
   }
   .shutter-btn.open .shutter-arrow { transform: rotate(180deg); }
 
@@ -299,7 +304,7 @@
   }
   .shutter-msg-sub {
     color: rgba(255,255,255,0.65);
-    font-size: 12px;
+    font-size: 13.5px;
     line-height: 1.6;
   }
 
@@ -314,7 +319,7 @@
     width: 100%;
     padding: 15px;
     border-radius: 14px;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     font-family: inherit;
     border: none;
@@ -327,14 +332,14 @@
   .btn-save {
     background: linear-gradient(135deg, #4A3F3A 0%, #3C3430 60%, #2E2622 100%);
     color: white;
-    font-size: 16px;
+    font-size: 17px;
     letter-spacing: 0.5px;
     box-shadow: 0 4px 12px rgba(60,52,48,0.3);
   }
   .btn-line {
     background: linear-gradient(135deg, #00C44F 0%, #06C755 60%, #00A844 100%);
     color: white;
-    font-size: 16px;
+    font-size: 17px;
     letter-spacing: 0.5px;
     box-shadow: 0 4px 12px rgba(6,199,85,0.3);
   }
@@ -342,14 +347,14 @@
     background: var(--card);
     color: var(--mid);
     border: 1px solid var(--border);
-    font-size: 13px;
+    font-size: 14.5px;
     padding: 11px;
   }
 
   /* 履歴 */
   .history-empty {
     text-align: center; color: var(--light);
-    padding: 60px 20px; font-size: 14px; line-height: 1.8;
+    padding: 60px 20px; font-size: 15.5px; line-height: 1.8;
   }
   .history-item {
     background: var(--card);
@@ -362,18 +367,18 @@
   .history-item.gn   { border-left: 4px solid var(--green); }
   .history-item.jiji { border-left: 4px solid var(--accent); }
   .history-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .history-date { font-size: 11px; color: var(--light); }
-  .history-type-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .history-date { font-size: 13px; color: var(--light); }
+  .history-type-badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
   .badge-jiji { background: var(--accent-light); color: var(--accent); }
   .badge-gn   { background: var(--green-light);  color: var(--green); }
   .history-title {
-    font-size: 15px; font-weight: 700; color: var(--dark);
+    font-size: 16px; font-weight: 700; color: var(--dark);
     margin-bottom: 6px;
     display: -webkit-box; -webkit-line-clamp: 2;
     -webkit-box-orient: vertical; overflow: hidden;
   }
   .history-preview {
-    font-size: 12px; color: var(--mid);
+    font-size: 13.5px; color: var(--mid);
     display: -webkit-box; -webkit-line-clamp: 2;
     -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;
   }
@@ -382,33 +387,33 @@
   .detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .back-btn {
     background: none; border: none;
-    color: var(--accent); font-size: 15px;
+    color: var(--accent); font-size: 16px;
     cursor: pointer; font-family: inherit; padding: 4px 0;
   }
-  .detail-date { font-size: 13px; color: var(--light); }
+  .detail-date { font-size: 14.5px; color: var(--light); }
   .detail-section { margin-bottom: 16px; }
   .detail-label {
-    font-size: 12px; font-weight: 700; color: var(--light);
+    font-size: 13.5px; font-weight: 700; color: var(--light);
     letter-spacing: 0.5px; margin-bottom: 6px;
   }
-  .detail-text { font-size: 14px; color: var(--dark); line-height: 1.7; white-space: pre-wrap; }
+  .detail-text { font-size: 15.5px; color: var(--dark); line-height: 1.7; white-space: pre-wrap; }
   .detail-actions { display: flex; gap: 10px; margin-top: 16px; }
   .btn-del {
     flex: 1; background: #FFF0EF; color: #C4827A;
     border: 1px solid #F0D0CE; border-radius: 12px;
-    padding: 12px; font-size: 14px; font-weight: 700;
+    padding: 12px; font-size: 15.5px; font-weight: 700;
     font-family: inherit; cursor: pointer;
   }
   .btn-edit {
     flex: 1; background: var(--accent-light); color: var(--accent);
     border: 1px solid var(--accent); border-radius: 12px;
-    padding: 12px; font-size: 14px; font-weight: 700;
+    padding: 12px; font-size: 15.5px; font-weight: 700;
     font-family: inherit; cursor: pointer;
   }
   .btn-line-small {
     flex: 2; background: #06C755; color: white;
     border: none; border-radius: 12px;
-    padding: 12px; font-size: 14px; font-weight: 700;
+    padding: 12px; font-size: 15.5px; font-weight: 700;
     font-family: inherit; cursor: pointer;
   }
 
@@ -420,8 +425,8 @@
   }
   .modal-overlay.show { display: flex; }
   .modal { background: white; border-radius: 20px; padding: 28px 24px; width: 88%; max-width: 360px; }
-  .modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
-  .modal p  { font-size: 13px; color: var(--mid); margin-bottom: 16px; line-height: 1.6; }
+  .modal h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: var(--dark); }
+  .modal p  { font-size: 14.5px; color: var(--mid); margin-bottom: 16px; line-height: 1.6; }
   .modal input[type="number"] {
     width: 100%; border: 1px solid var(--border);
     border-radius: 10px; padding: 12px;
@@ -433,7 +438,7 @@
   .modal-btn {
     width: 100%; background: var(--accent); color: white;
     border: none; border-radius: 12px; padding: 14px;
-    font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
+    font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
 
   /* インラインカレンダー */
@@ -446,7 +451,7 @@
     margin-bottom: 8px;
   }
   .inline-cal .cal-day {
-    font-size: 12px; border-radius: 8px;
+    font-size: 13.5px; border-radius: 8px;
   }
   .inline-cal .cal-day.selected {
     background: var(--accent); color: white; border-color: var(--accent);
@@ -460,21 +465,21 @@
   }
   .cal-nav-btn {
     background: none; border: 1px solid var(--border); border-radius: 8px;
-    padding: 6px 14px; font-size: 16px; cursor: pointer; color: var(--dark);
+    padding: 6px 14px; font-size: 17px; cursor: pointer; color: var(--dark);
     font-family: inherit;
   }
-  .cal-month-label { font-size: 16px; font-weight: 700; color: var(--dark); }
+  .cal-month-label { font-size: 17px; font-weight: 700; color: var(--dark); }
   .cal-grid {
     display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
   }
   .cal-dow {
-    text-align: center; font-size: 11px; color: var(--mid);
+    text-align: center; font-size: 13px; color: var(--mid);
     padding: 4px 0 8px; font-weight: 700;
   }
   .cal-day {
     aspect-ratio: 1; display: flex; flex-direction: column;
     align-items: center; justify-content: center;
-    border-radius: 10px; font-size: 13px; color: var(--dark);
+    border-radius: 10px; font-size: 14.5px; color: var(--dark);
     background: white; border: 1px solid var(--border);
     cursor: default; position: relative; gap: 3px;
   }
@@ -488,7 +493,7 @@
   .gn-dot   { background: var(--green); }
   .cal-legend {
     display: flex; align-items: center; gap: 6px;
-    font-size: 12px; color: var(--mid); margin-top: 16px;
+    font-size: 13.5px; color: var(--mid); margin-top: 16px;
   }
 
   /* トースト */
@@ -497,7 +502,7 @@
     transform: translateX(-50%) translateY(-10px);
     background: var(--dark); color: white;
     padding: 12px 24px; border-radius: 30px;
-    font-size: 14px; font-weight: 700;
+    font-size: 15.5px; font-weight: 700;
     opacity: 0; transition: opacity 0.3s, transform 0.3s;
     z-index: 999; white-space: nowrap;
   }
@@ -836,7 +841,7 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.09.20b';
+  const APP_VERSION = '2026.12.13a';
 
   // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
   // それ以外はそのまま同じ欄に収まる
@@ -986,13 +991,39 @@
   }
 
   async function saveToSupabase(entry) {
-    if (!supabaseUser) return;
+    if (!supabaseUser) return false;
     const { error } = await sb.from('entries').insert({ user_id: supabaseUser.id, mode: entry.type || 'gn', data: entry });
     if (!error) {
       const uploadedIds = new Set(JSON.parse(localStorage.getItem('jijiUploadedIds') || '[]'));
       uploadedIds.add(String(entry.id));
       localStorage.setItem('jijiUploadedIds', JSON.stringify([...uploadedIds]));
+      return true;
     }
+    return false;
+  }
+
+  // 未送信が残っていないか数える（この端末にだけある記録）
+  function countUnsent() {
+    if (!supabaseUser) return 0;
+    const entries  = JSON.parse(localStorage.getItem('jijiEntries') || '[]');
+    const uploaded = new Set(JSON.parse(localStorage.getItem('jijiUploadedIds') || '[]'));
+    return entries.filter(e => e.id && !uploaded.has(String(e.id))).length;
+  }
+
+  // 画面上部に「まだ送れてない」を出す／消す
+  function updateUnsentBanner() {
+    let bar = document.getElementById('unsent-bar');
+    const n = countUnsent();
+    if (!n) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'unsent-bar';
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:300;background:#8F574F;color:#fff;'
+        + 'padding:12px 16px;font-size:14px;font-weight:700;text-align:center;line-height:1.6;cursor:pointer;';
+      bar.onclick = async () => { showToast('送り直してます…'); await syncFromSupabase(); updateUnsentBanner(); refreshAll(); };
+      document.body.appendChild(bar);
+    }
+    bar.textContent = '⚠️ まだ送れてない記録が' + n + '件あります（タップで送り直す）';
   }
 
   // 既存レコードを上書き更新する（削除→挿入だと途中で失敗したとき
@@ -1053,6 +1084,7 @@
       const savedStart = supabaseUser.user_metadata?.startDate;
       if (savedStart) localStorage.setItem('startDate', savedStart);
       await syncFromSupabase();
+      await pullRemoteDraft();
     } else {
       document.getElementById('login-screen').style.display = 'block';
     }
@@ -1065,15 +1097,42 @@
     calcDay();
     refreshAll();
     updateLoginStatus();
+    updateUnsentBanner();
 
     const vEl = document.getElementById('app-version');
     if (vEl) vEl.textContent = 'v' + APP_VERSION;
     checkForUpdate();
   })();
 
+  // アプリに戻ってきたら、ほかの端末で書いたものを取りに行く
+  // （これが無いと、スマホに古い内容が出たままになる）
+  let lastResync = 0;
+  async function resyncOnReturn() {
+    if (!supabaseUser) return;
+    if (Date.now() - lastResync < 5000) return;   // 連打よけ
+    lastResync = Date.now();
+    try {
+      const { data } = await sb.auth.getUser();
+      if (data?.user) supabaseUser = data.user;
+      await syncFromSupabase();
+      await pullRemoteDraft();
+      // 書きかけ欄がカラのときだけ、よその端末の書きかけを画面に入れる
+      // （入力中に上書きしないため）
+      if (isFormEmpty()) restoreDraft();
+      refreshAll();
+      updateUnsentBanner();
+    } catch (e) {}
+  }
+
+  function isFormEmpty() {
+    return [...document.querySelectorAll('textarea')].every(t => !t.value.trim());
+  }
+  window.addEventListener('focus', resyncOnReturn);
+  window.addEventListener('online', resyncOnReturn);
+
   // アプリに戻ってきたときにも新版が出ていないか確かめる
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') checkForUpdate();
+    if (document.visibilityState === 'visible') { checkForUpdate(); resyncOnReturn(); }
   });
 
   let currentEntry = null;
@@ -1338,11 +1397,17 @@
     } else {
       entries.unshift(entry);
       localStorage.setItem('jijiEntries', JSON.stringify(entries));
-      await saveToSupabase(entry);
-      showToast('✅ 保存しました！');
+      const ok = await saveToSupabase(entry);
+      if (supabaseUser && !ok) {
+        showToast('⚠️ この端末にだけ保存しました（まだ送れてません）');
+      } else {
+        showToast('✅ 保存しました！');
+      }
     }
+    clearDraft();
     clearForm();
     refreshAll();
+    updateUnsentBanner();
   }
 
   async function saveAndShareLINE() {
@@ -1690,6 +1755,64 @@
     JIJI_IDS.forEach(id => draft[id] = document.getElementById(id).value);
     draft.savedAt = new Date().toISOString();
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    queueDraftUpload(draft);
+  }
+
+  // ---- 書きかけを、ほかの端末からも続けられるようにサーバーへ預ける ----
+  // 入力のたびに送ると重いので、手が止まって3秒たったらまとめて送る
+  let draftTimer = null;
+  let draftSaving = false;
+
+  function queueDraftUpload(draft) {
+    if (!supabaseUser) return;
+    showDraftState('書いてる…');
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(() => uploadDraft(draft), 3000);
+  }
+
+  async function uploadDraft(draft) {
+    if (!supabaseUser || draftSaving) return;
+    draftSaving = true;
+    try {
+      const { error } = await sb.auth.updateUser({ data: { workDraft: draft } });
+      showDraftState(error ? '⚠️ 下書きを預けられませんでした' : '下書きを預けました');
+    } catch (e) {
+      showDraftState('⚠️ 下書きを預けられませんでした');
+    }
+    draftSaving = false;
+  }
+
+  function clearDraft() {
+    clearTimeout(draftTimer);
+    localStorage.removeItem(DRAFT_KEY);
+    showDraftState('');
+    if (supabaseUser) sb.auth.updateUser({ data: { workDraft: null } });
+  }
+
+  // 「下書きを預けました」の小さい表示
+  function showDraftState(msg) {
+    let el = document.getElementById('draft-state');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'draft-state';
+      el.style.cssText = 'position:fixed;top:8px;right:10px;z-index:250;background:rgba(60,52,48,.82);'
+        + 'color:#fff;border-radius:999px;padding:5px 13px;font-size:12px;font-weight:700;pointer-events:none;';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = msg ? 'block' : 'none';
+  }
+
+  // サーバーに預けた書きかけを取りに行く（こっちのほうが新しければ使う）
+  async function pullRemoteDraft() {
+    if (!supabaseUser) return;
+    const remote = supabaseUser.user_metadata?.workDraft;
+    if (!remote || !remote.savedAt) return;
+    if (remote.savedAt.slice(0, 10) !== todayStr) return;   // 今日の書きかけだけ
+    let local = null;
+    try { local = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+    if (local && local.savedAt && local.savedAt >= remote.savedAt) return;  // 手元のほうが新しい
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(remote));
   }
 
   function restoreDraft() {

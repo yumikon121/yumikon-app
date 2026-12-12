@@ -329,6 +329,7 @@
     justify-content: center;
     gap: 8px;
   }
+  .autosave-note { text-align: center; font-size: 13px; color: var(--light); margin-bottom: 2px; }
   .btn-save {
     background: linear-gradient(135deg, #4A3F3A 0%, #3C3430 60%, #2E2622 100%);
     color: white;
@@ -763,11 +764,9 @@
 
   <!-- アクションボタン -->
   <div class="actions" id="write-actions">
-    <div style="display:flex;gap:10px">
-      <button class="btn btn-save" style="flex:1" onclick="saveEntry()">💾 保存する</button>
-      <button class="btn btn-line" style="flex:1" onclick="saveAndShareLINE()">📲 LINEに送る</button>
-    </div>
-    <button class="btn btn-secondary" onclick="confirmClear()">クリア</button>
+    <div class="autosave-note">✍️ 書いたものは自動で履歴に保存されます</div>
+    <button class="btn btn-line" onclick="saveAndShareLINE()">📲 LINEに送る</button>
+    <button class="btn btn-secondary" onclick="confirmClear()">新しく書く</button>
   </div>
 
 </div><!-- /view-write -->
@@ -841,7 +840,7 @@
 <script>
   // 更新するたびにこの日付を上げる。ホーム画面アプリは古いHTMLを
   // 保持し続けることがあるため、これを見て新版の有無を判定する
-  const APP_VERSION = '2026.12.13c';
+  const APP_VERSION = '2026.12.13d';
 
   // 事実と解釈の10ステップ。旧版の記録は新しい3欄（⑤⑦⑥）が空なだけで、
   // それ以外はそのまま同じ欄に収まる
@@ -1035,9 +1034,10 @@
       .eq('user_id', supabaseUser.id)
       .filter('data->>id', 'eq', String(entry.id))
       .select('id');
-    if (error) { showToast('⚠️ 更新エラー: ' + error.message); return; }
+    if (error) return false;
     // 対象が1件も無かった場合だけ新規挿入する
-    if (!data || data.length === 0) await saveToSupabase(entry);
+    if (!data || data.length === 0) return await saveToSupabase(entry);
+    return true;
   }
 
   async function deleteFromSupabase(entryId) {
@@ -1314,6 +1314,7 @@
     selectedDateStr = y + '-' + String(m).padStart(2,'0') + '-' + String(d).padStart(2,'0');
     document.getElementById('entry-date').value = selectedDateStr;
     renderWriteCalendar();
+    if (formHasText()) queueAutoSave();
   }
 
   function openDayHistory(y, m, d) {
@@ -1419,8 +1420,11 @@
     if (isEditing) {
       const idx = entries.findIndex(e => e.id === editingId);
       if (idx !== -1) {
-        entries[idx] = { ...entries[idx], ...entry, id: targetId };
+        entries[idx] = mergeKeepLoop(entries[idx], entry, targetId);
         lineEntry = entries[idx];
+      } else {
+        lineEntry = { ...entry, id: targetId };
+        entries.unshift(lineEntry);
       }
       editingId = null;
     } else {
@@ -1600,6 +1604,8 @@
       endLoop();
     }
     localStorage.removeItem(DRAFT_KEY);
+    clearTimeout(autoSaveTimer);
+    editingId = null;
   }
 
   // 履歴
@@ -1706,7 +1712,7 @@
     }
     editingId = e.id;
     localStorage.removeItem(DRAFT_KEY);
-    showToast('✏️ 編集モード。修正して保存してね');
+    showToast('✏️ 書き直すと自動で保存されます');
   }
 
   async function deleteEntry() {
@@ -1723,7 +1729,7 @@
   }
 
   function confirmClear() {
-    showConfirm('入力内容をクリアしますか？', () => clearForm());
+    showConfirm('画面を空にして、新しく書きますか？<br><span style="font-size:13px;color:#A09488">（いま書いた分は履歴に残っています）</span>', () => { clearDraft(); clearForm(); });
   }
 
   function showConfirm(message, onOk) {
@@ -1753,6 +1759,7 @@
       free:     document.getElementById('gn-free').value,
     };
     JIJI_IDS.forEach(id => draft[id] = document.getElementById(id).value);
+    draft.editingId = editingId;
     draft.savedAt = new Date().toISOString();
     localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     queueDraftUpload(draft);
@@ -1773,11 +1780,8 @@
     if (!supabaseUser || draftSaving) return;
     draftSaving = true;
     try {
-      const { error } = await sb.auth.updateUser({ data: { workDraft: draft } });
-      showDraftState(error ? '⚠️ 下書きを保存できませんでした' : '下書きを保存しました');
-    } catch (e) {
-      showDraftState('⚠️ 下書きを保存できませんでした');
-    }
+      await sb.auth.updateUser({ data: { workDraft: draft } });
+    } catch (e) {}
     draftSaving = false;
   }
 
@@ -1838,6 +1842,7 @@
       }
     } catch(e) { localStorage.removeItem(DRAFT_KEY); return; }
     const d = JSON.parse(raw);
+    if (d.editingId) editingId = d.editingId;
     if (d.mode === 'gn' || d.mode === 'jiji') setMode(d.mode);
     if (d.date) document.getElementById('entry-date').value = d.date;
     JIJI_IDS.forEach(id => {
@@ -1849,8 +1854,78 @@
     });
   }
 
+  // ---- 自動で履歴に保存 ----
+  // 書き始めたら履歴に1件つくり、手が止まるたびに同じ1件を上書きする
+  var autoSaveTimer = null;
+  var autoSaving = false;
+
+  function queueAutoSave() {
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(autoSaveEntry, 2500);
+  }
+
+  function formHasText() {
+    const ids = currentMode === 'gn'
+      ? ['gn-dekita','gn-kizuki','gn-kansha','gn-free']
+      : JIJI_IDS;
+    return ids.some(id => document.getElementById(id).value.trim());
+  }
+
+  // 上書きしても、周回のつながり（rootId・何周目か）は元のまま残す
+  function mergeKeepLoop(old, fresh, id) {
+    return {
+      ...old, ...fresh, id,
+      rootId: old.rootId != null ? old.rootId : (fresh.type === 'jiji' ? id : fresh.rootId),
+      loopNo: old.loopNo != null ? old.loopNo : fresh.loopNo,
+    };
+  }
+
+  async function autoSaveEntry() {
+    if (autoSaving) { queueAutoSave(); return; }
+    if (!formHasText()) return;
+    autoSaving = true;
+    try {
+      const fresh   = buildEntry();
+      const entries = JSON.parse(localStorage.getItem('jijiEntries') || '[]');
+
+      // G&Nを書いてたのに事実と解釈に切り替えた、などは別の記録にする
+      if (editingId !== null) {
+        const cur = entries.find(e => e.id === editingId);
+        if (cur && (cur.type || 'jiji') !== currentMode) editingId = null;
+      }
+
+      let saved, ok;
+      if (editingId === null) {
+        saved = fresh;
+        entries.unshift(saved);
+        editingId = saved.id;
+        localStorage.setItem('jijiEntries', JSON.stringify(entries));
+        saveDraft();                       // どの記録を書いてるかを下書きにも残す
+        ok = await saveToSupabase(saved);
+      } else {
+        const idx = entries.findIndex(e => e.id === editingId);
+        if (idx !== -1) {
+          entries[idx] = mergeKeepLoop(entries[idx], fresh, editingId);
+          saved = entries[idx];
+        } else {
+          saved = { ...fresh, id: editingId };
+          entries.unshift(saved);
+        }
+        localStorage.setItem('jijiEntries', JSON.stringify(entries));
+        ok = await updateInSupabase(saved);
+      }
+
+      if (supabaseUser && !ok) showDraftState('⚠️ この端末にだけ保存しました');
+      else                     showDraftState('保存しました');
+      refreshAll();
+      updateUnsentBanner();
+    } finally {
+      autoSaving = false;
+    }
+  }
+
   document.querySelectorAll('textarea').forEach(ta => {
-    ta.addEventListener('input', saveDraft);
+    ta.addEventListener('input', () => { saveDraft(); queueAutoSave(); });
   });
 
   // キーボード表示/非表示をvisualViewportで検出してボタンを切り替え（スマホのみ）
@@ -1872,6 +1947,8 @@
     const e = currentEntry;
     if (!e) return;
     loopFrom = e;
+    clearTimeout(autoSaveTimer);
+    editingId = null;
     setMode('jiji');
     showView('write');
     JIJI_IDS.forEach(id => { document.getElementById(id).value = ''; });
